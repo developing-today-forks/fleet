@@ -82,7 +82,7 @@ runs:
         [ -n "$CACHE_KEY" ] || fail "cache key prefix cannot be empty"
 
     - name: Check out target repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         repository: ${{ inputs.repo }}
         ref: ${{ inputs.ref }}
@@ -189,7 +189,7 @@ runs:
         } >> "$GITHUB_OUTPUT"
 
     - name: Restore language and build caches
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ${{ steps.cache-settings.outputs.paths }}
         key: ${{ steps.cache-settings.outputs.key }}
