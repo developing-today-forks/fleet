@@ -146,7 +146,7 @@ runs:
             "Cargo.lock", "go.mod", "go.sum", "go.work", "flake.lock",
             "rust-toolchain", "rust-toolchain.toml", "package-lock.json",
             "pnpm-lock.yaml", "yarn.lock", "uv.lock", "poetry.lock",
-            "requirements.txt", "Pipfile.lock",
+            "requirements.txt", "Pipfile.lock", "bun.lock", "bun.lockb",
         }
         digest = hashlib.sha256()
         for path in sorted(p for p in root.rglob("*") if p.is_file() and p.name in manifest_names):
@@ -181,7 +181,7 @@ runs:
         if [ -n "$restore_keys" ]; then
           restore_keys="${restore_keys}"$'\n'
         fi
-        restore_keys="${restore_keys}${CACHE_PREFIX}-${RUNNER_OS}-${dependency_hash}-"$'\n'"${CACHE_PREFIX}-${RUNNER_OS}-"
+        restore_keys="${restore_keys}${CACHE_PREFIX}-${RUNNER_OS}-${dependency_hash}-"
         {
           printf 'key=%s\n' "$cache_key"
           printf 'paths<<FLEET_CACHE_PATHS\n%s\nFLEET_CACHE_PATHS\n' "$cache_paths"
