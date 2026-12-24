@@ -118,6 +118,19 @@ runs:
         EXTRA_RESTORE_KEYS: ${{ inputs.cache_restore_keys }}
       run: |
         set -euo pipefail
+        # key= is a single GITHUB_OUTPUT line and paths/restore_keys
+        # use fixed heredoc delimiters: control characters in the
+        # prefix or a delimiter line in the extras would inject
+        # extra outputs (dezren39/fleet#154; dt/fleet PR #31).
+        case "$CACHE_PREFIX" in
+          *[[:cntrl:]]*) echo "::error::cache key prefix must not contain control characters"; exit 2 ;;
+        esac
+        case $'\n'"$EXTRA_CACHE_PATHS"$'\n' in
+          *$'\n'FLEET_CACHE_PATHS$'\n'*) echo "::error::cache_path must not contain the FLEET_CACHE_PATHS delimiter line"; exit 2 ;;
+        esac
+        case $'\n'"$EXTRA_RESTORE_KEYS"$'\n' in
+          *$'\n'FLEET_CACHE_KEYS$'\n'*) echo "::error::cache_restore_keys must not contain the FLEET_CACHE_KEYS delimiter line"; exit 2 ;;
+        esac
         cache_root="$GITHUB_WORKSPACE/.fleet/cache"
         cargo_home="$cache_root/cargo"
         cargo_target="$cache_root/cargo-target"
